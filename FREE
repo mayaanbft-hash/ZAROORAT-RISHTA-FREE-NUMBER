@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Refresh</title>
+    <style>
+        body { font-family: Arial; padding: 20px; text-align: center; }
+        button { padding: 10px 20px; font-size: 16px; margin: 10px; }
+        .status { margin: 20px; padding: 15px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h2>Auto Website Opener</h2>
+    <div id="status" class="status">Ready to start...</div>
+    
+    <button onclick="startCycle()">Start</button>
+    <button onclick="stopCycle()">Stop</button>
+    
+    <script>
+        let intervalId = null;
+        let popupWindow = null;
+        
+        function startCycle() {
+            document.getElementById('status').innerHTML = 'Running...';
+            document.getElementById('status').style.backgroundColor = '#d4edda';
+            
+            // Pehla cycle immediately start karein
+            openWebsite();
+            
+            // Har 12 seconds baad repeat karein (5+7 seconds)
+            intervalId = setInterval(openWebsite, 12000);
+        }
+        
+        function openWebsite() {
+            // Agar pehle se koi window open hai toh close karein
+            if (popupWindow && !popupWindow.closed) {
+                popupWindow.close();
+            }
+            
+            // Naya window open karein
+            popupWindow = window.open('https://sptv.pk', '_blank', 'width=400,height=600');
+            
+            // 5 seconds baad close karein
+            setTimeout(() => {
+                if (popupWindow && !popupWindow.closed) {
+                    popupWindow.close();
+                    document.getElementById('status').innerHTML = 'Closed, waiting 7 seconds...';
+                }
+            }, 5000);
+        }
+        
+        function stopCycle() {
+            clearInterval(intervalId);
+            if (popupWindow && !popupWindow.closed) {
+                popupWindow.close();
+            }
+            document.getElementById('status').innerHTML = 'Stopped';
+            document.getElementById('status').style.backgroundColor = '#f8d7da';
+        }
+    </script>
+</body>
+</html>
